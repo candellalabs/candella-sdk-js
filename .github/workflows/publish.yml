@@ -1,0 +1,29 @@
+name: publish
+
+# Publishes to npm via Trusted Publishing (OIDC) on a GitHub Release.
+# No stored NODE_AUTH_TOKEN: npm verifies the release came from this repo's
+# workflow and attaches build provenance.
+# One-time setup on npmjs.com: package "candella" -> Settings -> Trusted
+# Publisher -> add GitHub Actions (owner: jwlutz, repo: candella-sdk-js,
+# workflow: publish.yml).
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write # required for npm Trusted Publishing + provenance
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: "https://registry.npmjs.org"
+      - run: npm install
+      - run: npm test
+      - run: npm run build
+      - run: npm publish --provenance --access public

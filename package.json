@@ -1,0 +1,40 @@
+{
+  "name": "candella",
+  "version": "0.0.1",
+  "description": "Candella Copytrade SDK. Push algo signals that fan out to followers' brokers.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "engines": {
+    "node": ">=18"
+  },
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc",
+    "test": "node --import tsx --test test/signing.test.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": ["copytrading", "trading", "algo", "signals", "candella"],
+  "author": "Candella Labs",
+  "license": "MIT",
+  "homepage": "https://candella.dev/copytrade/developers",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jwlutz/candella-sdk-js.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jwlutz/candella-sdk-js/issues"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "tsx": "^4.16.0",
+    "typescript": "^5.5.0"
+  }
+}
