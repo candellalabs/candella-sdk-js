@@ -4,7 +4,7 @@ name: publish
 # No stored NODE_AUTH_TOKEN: npm verifies the release came from this repo's
 # workflow and attaches build provenance.
 # One-time setup on npmjs.com: package "candella" -> Settings -> Trusted
-# Publisher -> add GitHub Actions (owner: jwlutz, repo: candella-sdk-js,
+# Publisher -> add GitHub Actions (owner: candellalabs, repo: candella-sdk-js,
 # workflow: publish.yml).
 
 on:
