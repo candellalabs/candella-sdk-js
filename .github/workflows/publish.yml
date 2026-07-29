@@ -21,9 +21,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           registry-url: "https://registry.npmjs.org"
-      - run: npm install
+      # Trusted Publishing (OIDC) needs npm >= 11.5.1. Node 20 shipped npm 10.x,
+      # which ignores the OIDC token and fails with ENEEDAUTH on publish.
+      - run: npm install -g npm@latest
+      - run: npm ci
       - run: npm test
       - run: npm run build
       - run: npm publish --provenance --access public
