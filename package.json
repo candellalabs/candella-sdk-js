@@ -1,6 +1,6 @@
 {
   "name": "candella",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Candella Copytrade SDK. Push algo signals that fan out to followers' brokers.",
   "type": "module",
   "main": "./dist/index.js",
