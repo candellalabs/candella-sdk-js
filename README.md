@@ -57,7 +57,7 @@ Generate an API key and secret on your
 ## Development
 
 ```bash
-git clone https://github.com/jwlutz/candella-sdk-js
+git clone https://github.com/candellalabs/candella-sdk-js
 cd candella-sdk-js
 npm install
 npm test

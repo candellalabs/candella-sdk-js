@@ -27,10 +27,10 @@
   "homepage": "https://candella.dev/copytrade/developers",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jwlutz/candella-sdk-js.git"
+    "url": "git+https://github.com/candellalabs/candella-sdk-js.git"
   },
   "bugs": {
-    "url": "https://github.com/jwlutz/candella-sdk-js/issues"
+    "url": "https://github.com/candellalabs/candella-sdk-js/issues"
   },
   "devDependencies": {
     "@types/node": "^20.14.0",
